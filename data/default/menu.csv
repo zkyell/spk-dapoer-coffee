@@ -1,0 +1,70 @@
+Kode,Menu,Kategori,Status,Harga,Terjual_per_Bulan,Rating,Margin,HPP,Waktu_Saji_Menit
+M01,Kopi Susu Dapoer (Hot),Coffee,Best Seller,12000,430,4.7,7000,5000,3
+M02,Cold White 250ml,Signature,Best Seller,22000,397,4.9,13500,8500,1
+M03,Brown Sugar Ice Coffee,Coffee,Best Seller,20000,409,4.7,12000,8000,3
+M04,Nutella Ice Coffee,Coffee,Recommended,20000,231,4.7,11500,8500,3
+M05,Ice Taro,Other Drink,Recommended,18000,266,4.7,12000,6000,3
+M06,Kopi Riolo,Coffee,Recommended,17000,358,4.6,9500,7500,2
+M07,Ice Kopi Susu Dapoer,Coffee,Reguler,18000,117,4.6,12000,6000,5
+M08,Ice Coffee Matcha,Coffee,Reguler,20000,169,4.4,12500,7500,4
+M09,Ice Creamy Latte,Coffee,Reguler,18000,56,4.3,12500,5500,3
+M10,Ice Americano,Coffee,Reguler,15000,53,4.4,10000,5000,5
+M11,Ice Hazelnut Latte,Coffee,Reguler,18000,227,4.2,12500,5500,5
+M12,Ice Cappucino,Coffee,Reguler,20000,57,4.1,12500,7500,4
+M13,Ice Coffee Vanilla,Coffee,Reguler,20000,147,4.4,13000,7000,4
+M14,Ice Caramel Latte,Coffee,Reguler,18000,57,4.2,11000,7000,2
+M15,Ice Coffee Regal,Coffee,Reguler,20000,199,4.3,13000,7000,3
+M16,Hot Americano,Coffee,Reguler,12000,123,3.9,8000,4000,3
+M17,Hot Cappucino,Coffee,Reguler,20000,49,4.3,13000,7000,3
+M18,Hot Brown Sugar Coffee,Coffee,Reguler,15000,131,4.1,8500,6500,5
+M19,Hot Bonbon Coffee,Coffee,Reguler,12000,226,4.1,8000,4000,3
+M20,Hot Vietnam Coffee,Coffee,Reguler,15000,163,4.2,9500,5500,5
+M21,Brown Sugar 250ml,Signature,Reguler,22000,164,4.3,13500,8500,1
+M22,Caramel 250ml,Signature,Reguler,22000,140,3.8,13500,8500,1
+M23,Lemonade 250ml,Signature,Reguler,25000,231,4.2,16000,9000,1
+M24,Hot Jasmin Tea,Tea Series,Reguler,15000,180,4.0,10500,4500,2
+M25,Ice Green Tea,Tea Series,Reguler,17000,71,4.1,9500,7500,4
+M26,Hot Green Tea,Tea Series,Reguler,15000,230,4.4,9000,6000,4
+M27,Hot/Ice Lemon Tea,Tea Series,Reguler,15000,103,3.9,9000,6000,3
+M28,Ice Lychee Tea,Tea Series,Reguler,15000,159,3.9,8500,6500,4
+M29,Ice Thai Tea,Tea Series,Reguler,17000,73,4.6,10500,6500,2
+M30,Hot Thai Tea,Tea Series,Reguler,15000,191,4.6,10000,5000,2
+M31,Ice Hazelnut Choco,Chocolate Frappe,Reguler,20000,42,4.2,13000,7000,5
+M32,Hot Chocolate,Chocolate Frappe,Reguler,15000,238,4.0,9500,5500,5
+M33,Ice Choco Caramel,Chocolate Frappe,Reguler,20000,196,4.0,11000,9000,5
+M34,Ice Chocolate,Chocolate Frappe,Reguler,17000,210,4.0,11000,6000,4
+M35,Ice Choco Regal,Chocolate Frappe,Reguler,20000,166,4.5,11500,8500,7
+M36,Ice Vanilla,Vanilla,Reguler,15000,209,4.1,10500,4500,2
+M37,Ice Vanilla Oreo,Vanilla,Reguler,18000,226,4.0,11500,6500,4
+M38,Ice Vanilla Caramel,Vanilla,Reguler,15000,201,4.0,10500,4500,2
+M39,Ice Vanilla Hazelnut,Vanilla,Reguler,15000,134,3.9,9500,5500,2
+M40,Ice Vanilla Regal,Vanilla,Reguler,18000,70,4.5,12500,5500,2
+M41,Ice Matcha,Other Drink,Reguler,18000,223,4.2,10500,7500,3
+M42,Ice Red Velvet,Other Drink,Reguler,18000,236,4.0,11000,7000,4
+M43,Ice Lychee Yakult,Other Drink,Reguler,17000,227,4.0,9500,7500,5
+M44,Ice Milo Dino,Other Drink,Reguler,15000,114,4.6,9000,6000,2
+M45,Ice Jeruk,Other Drink,Reguler,17000,43,4.3,10000,7000,2
+M46,Hot Milo,Other Drink,Reguler,12000,64,4.0,8500,3500,3
+M47,Ice Manggo Yakult,Other Drink,Reguler,17000,208,4.0,12000,5000,3
+M48,Air Mineral VIT,Other Drink,Reguler,5000,168,4.0,2000,3000,1
+M49,Pisang Nugget Coklat,Varian Pisang,Recommended,18000,260,4.5,8500,9500,11
+M50,Sop Ubi,Meals,Recommended,18000,270,4.7,10500,7500,15
+M51,Nasi Goreng,Meals,Recommended,17000,258,4.8,8500,8500,12
+M52,Roti Bakar Coklat Keju,Roti Bakar,Reguler,17000,199,4.2,9000,8000,11
+M53,Roti Bakar Coklat,Roti Bakar,Reguler,15000,153,3.9,9000,6000,7
+M54,Roti Bakar Keju,Roti Bakar,Reguler,15000,239,4.0,8000,7000,6
+M55,Pisang Nugget Keju,Varian Pisang,Reguler,18000,150,3.9,10500,7500,9
+M56,Pisang Nugget Coklat Keju,Varian Pisang,Reguler,20000,164,4.6,10000,10000,6
+M57,Pisang Goreng Original,Varian Pisang,Reguler,15000,234,4.6,8500,6500,7
+M58,Pisang Goreng Coklat,Varian Pisang,Reguler,18000,146,3.8,9500,8500,6
+M59,Pisang Goreng Keju,Varian Pisang,Reguler,18000,166,4.4,10500,7500,8
+M60,Pisang Goreng Coklat Keju,Varian Pisang,Reguler,20000,124,4.0,11500,8500,9
+M61,Indomie Goreng Telur Bakso,Indomie Bakso,Reguler,17000,122,3.9,9500,7500,9
+M62,Indomie Soto Telur Bakso,Indomie Bakso,Reguler,17000,149,3.9,8500,8500,11
+M63,Indomie Kaldu Telur Bakso,Indomie Bakso,Reguler,17000,131,4.2,9000,8000,8
+M64,Bakso Goreng Crispy,Other Snack,Reguler,15000,95,4.2,8000,7000,10
+M65,Bakwan Crispy,Other Snack,Reguler,15000,202,4.4,8000,7000,6
+M66,Ubi Jalar Goreng,Other Snack,Reguler,15000,217,3.8,8500,6500,7
+M67,Singkong Goreng,Other Snack,Reguler,15000,172,4.0,8500,6500,8
+M68,Kentang Goreng,Other Snack,Reguler,17000,181,4.0,10000,7000,6
+M69,Nasi Kuning,Meals,Reguler,17000,93,4.5,8500,8500,13
