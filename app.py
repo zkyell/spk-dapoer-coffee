@@ -17,7 +17,7 @@ from algoritma.c45 import C45, entropy
 # ------------------------------------------------------------------
 # Konfigurasi
 # ------------------------------------------------------------------
-st.set_page_config(page_title="SPK Dapoer Coffee.Marina", page_icon="☕", layout="wide")
+st.set_page_config(page_title="SPK Dapoer Coffee.Marina", page_icon=":material/local_cafe:", layout="wide")
 
 MERAH = "#B3262D"
 DATA_DIR = Path(__file__).parent / "data"
@@ -61,8 +61,49 @@ st.markdown(f"""
 .kotak {{border:1px solid #e6dcdc; border-left:5px solid {MERAH}; border-radius:6px;
         padding:12px 16px; background:#FBF7F7; margin:6px 0 12px}}
 .rumus {{background:#F4F1EC; border-radius:6px; padding:8px 12px; font-family:monospace}}
+
+/* ---------- Sidebar ---------- */
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {{gap:0.3rem}}
+.brand {{padding:4px 4px 18px; margin-bottom:10px; border-bottom:1px solid #E4DCD3}}
+.brand .logo {{color:{MERAH}; font-weight:800; font-size:1.55rem; letter-spacing:6px; line-height:1.1}}
+.brand .logo span {{font-weight:300; color:#2B2B2B}}
+.brand .tag {{font-size:0.72rem; letter-spacing:3px; color:#7a7a7a; margin-top:4px}}
+.brand .desc {{font-size:0.78rem; color:#8a8a8a; margin-top:10px}}
+.nav-label {{font-size:0.68rem; letter-spacing:2px; color:#9a9a9a; margin:6px 6px 2px; font-weight:600}}
+section[data-testid="stSidebar"] .stButton button {{
+    width:100%; justify-content:flex-start; text-align:left; gap:10px;
+    border:none; border-radius:8px; padding:0.55rem 0.85rem; min-height:2.6rem;
+    background:transparent; color:#4a4a4a; box-shadow:none; transition:all .15s ease;
+}}
+section[data-testid="stSidebar"] .stButton button p {{font-size:0.92rem; font-weight:500; text-align:left}}
+section[data-testid="stSidebar"] .stButton button > div,
+section[data-testid="stSidebar"] .stButton button > span {{justify-content:flex-start !important; width:100%; gap:12px}}
+section[data-testid="stSidebar"] .stButton button [data-testid="stIconMaterial"] {{font-size:1.25rem}}
+section[data-testid="stSidebar"] .stButton button:hover {{background:#F3E1E1; color:{MERAH}}}
+section[data-testid="stSidebar"] .stButton button:focus:not(:active) {{color:inherit; border:none; box-shadow:none}}
+section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-primary"],
+section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-primary"]:focus,
+section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-primary"]:hover {{
+    background:{MERAH}; color:#FFFFFF; box-shadow:0 2px 6px rgba(179,38,45,.25);
+}}
+
+/* ---------- Header halaman ---------- */
+.hdr {{display:flex; align-items:center; gap:14px; margin:0 0 6px}}
+.hdr .ic {{width:46px; height:46px; border-radius:12px; background:#F6E3E3; color:{MERAH};
+          display:flex; align-items:center; justify-content:center; flex-shrink:0}}
+.hdr .ic span {{font-family:'Material Symbols Rounded'; font-size:26px; font-weight:400;
+               font-variation-settings:'FILL' 0, 'wght' 400; line-height:1}}
+.hdr h1 {{margin:0; padding:0; font-size:1.9rem; font-weight:700; color:#2B2B2B}}
+.hdr p {{margin:2px 0 0; color:#7a7a7a; font-size:0.92rem}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
 """, unsafe_allow_html=True)
+
+
+def header(icon: str, judul: str, sub: str = ""):
+    sub_html = f"<p>{sub}</p>" if sub else ""
+    st.markdown(f"<div class='hdr'><div class='ic'><span>{icon}</span></div>"
+                f"<div><h1>{judul}</h1>{sub_html}</div></div>", unsafe_allow_html=True)
 
 
 # ------------------------------------------------------------------
@@ -113,18 +154,32 @@ def evaluasi(aktual, prediksi, kelas):
 # ------------------------------------------------------------------
 # Sidebar
 # ------------------------------------------------------------------
+MENU = [
+    ("Beranda", ":material/space_dashboard:"),
+    ("Kelola Data", ":material/database:"),
+    ("SAW – Menu Unggulan", ":material/leaderboard:"),
+    ("Naive Bayes – Pelanggan", ":material/group:"),
+    ("C4.5 – Keramaian", ":material/account_tree:"),
+    ("Panduan", ":material/menu_book:"),
+]
+if "halaman" not in st.session_state:
+    st.session_state.halaman = MENU[0][0]
+
+
+def pilih_halaman(nama):
+    st.session_state.halaman = nama
+
+
 with st.sidebar:
-    st.markdown(f"<h2 class='judul'>[DAPOER]</h2><p class='sub'>COFFEE.MARINA · EST 2017</p>",
-                unsafe_allow_html=True)
-    st.caption("Sistem Pendukung Keputusan Cafe")
-    halaman = st.radio(
-        "Menu",
-        ["🏠 Beranda", "🗂️ Kelola Data", "🏆 SAW – Menu Unggulan",
-         "👥 Naive Bayes – Pelanggan Loyal", "🌳 C4.5 – Prediksi Keramaian", "📘 Panduan"],
-        label_visibility="collapsed",
-    )
-    st.divider()
-    st.caption("Proyek Akhir Kecerdasan Buatan · Politeknik Negeri Manado")
+    st.markdown("<div class='brand'><div class='logo'>DAPOER</div>"
+                "<div class='tag'>COFFEE.MARINA · EST 2017</div>"
+                "<div class='desc'>Sistem Pendukung Keputusan</div></div>", unsafe_allow_html=True)
+    st.markdown("<div class='nav-label'>MENU</div>", unsafe_allow_html=True)
+    for nama, ikon in MENU:
+        st.button(nama, icon=ikon, key=f"nav_{nama}", width="stretch",
+                  type="primary" if st.session_state.halaman == nama else "secondary",
+                  on_click=pilih_halaman, args=(nama,))
+halaman = st.session_state.halaman
 
 
 # ------------------------------------------------------------------
@@ -182,7 +237,7 @@ def page_beranda():
 # Halaman: Kelola Data
 # ------------------------------------------------------------------
 def page_data():
-    st.title("🗂️ Kelola Data")
+    header("database", "Kelola Data")
     st.caption("Data dummy sudah tersedia. Data bisa ditambah, diedit, dihapus, atau diganti lewat upload CSV.")
 
     pilihan = st.selectbox("Pilih dataset", list(DATASET.keys()))
@@ -190,20 +245,20 @@ def page_data():
     df = muat_data(info["file"])
 
     st.markdown(f"Jumlah data: **{len(df)} baris**. Klik sel untuk mengedit, gunakan baris "
-                f"paling bawah untuk menambah, centang baris lalu tekan 🗑️ untuk menghapus.")
+                f"paling bawah untuk menambah, centang baris lalu tekan ikon tempat sampah untuk menghapus.")
     edit = st.data_editor(df, num_rows="dynamic", width="stretch", key=f"ed_{info['file']}")
 
     b1, b2, b3 = st.columns(3)
-    if b1.button("💾 Simpan perubahan", type="primary", width="stretch"):
+    if b1.button("Simpan perubahan", icon=":material/save:", type="primary", width="stretch"):
         edit = edit.dropna(how="all")
         if edit.isna().any().any():
             st.error("Masih ada sel yang kosong. Lengkapi dulu sebelum menyimpan.")
         else:
             simpan_data(edit, info["file"])
             st.success("Data tersimpan.")
-    b2.download_button("⬇️ Download CSV", df.to_csv(index=False).encode(), info["file"],
-                       "text/csv", width="stretch")
-    if b3.button("↩️ Kembalikan data awal", width="stretch"):
+    b2.download_button("Download CSV", df.to_csv(index=False).encode(), info["file"],
+                       "text/csv", icon=":material/download:", width="stretch")
+    if b3.button("Kembalikan data awal", icon=":material/restart_alt:", width="stretch"):
         simpan_data(pd.read_csv(DEFAULT_DIR / info["file"]), info["file"])
         st.success("Data dikembalikan ke data dummy awal.")
         st.rerun()
@@ -219,7 +274,7 @@ def page_data():
             st.error("Kolom berikut tidak ditemukan: " + ", ".join(kurang))
         else:
             st.dataframe(baru.head(), width="stretch")
-            if st.button("Ganti data dengan file ini"):
+            if st.button("Ganti data dengan file ini", icon=":material/upload_file:"):
                 simpan_data(baru[info["kolom"]], info["file"])
                 st.success(f"Data diganti ({len(baru)} baris).")
 
@@ -228,7 +283,7 @@ def page_data():
 # Halaman: SAW
 # ------------------------------------------------------------------
 def page_saw():
-    st.title("🏆 SAW – Rekomendasi Menu Unggulan")
+    header("leaderboard", "Rekomendasi Menu Unggulan", "Metode SAW (Simple Additive Weighting)")
     st.markdown("<div class='kotak'>Metode <b>Simple Additive Weighting</b> menentukan menu yang "
                 "paling layak diprioritaskan untuk promosi berdasarkan beberapa kriteria berbobot.</div>",
                 unsafe_allow_html=True)
@@ -329,7 +384,7 @@ def page_saw():
 # Halaman: Naive Bayes
 # ------------------------------------------------------------------
 def page_nb():
-    st.title("👥 Naive Bayes – Prediksi Pelanggan Loyal")
+    header("group", "Prediksi Pelanggan Loyal", "Metode Naive Bayes Classifier")
     st.markdown("<div class='kotak'>Metode <b>Naive Bayes</b> menebak apakah seorang pelanggan "
                 "berpotensi <b>Loyal</b> berdasarkan kebiasaannya, sehingga program member dan promo "
                 "bisa diarahkan ke pelanggan yang tepat.</div>", unsafe_allow_html=True)
@@ -360,7 +415,7 @@ def page_nb():
         cols = st.columns(len(NB_ATRIBUT))
         data_baru = {a: cols[i].selectbox(a.replace("_", " "), model.nilai_atribut[a])
                      for i, a in enumerate(NB_ATRIBUT)}
-        kirim = st.form_submit_button("Hitung prediksi", type="primary")
+        kirim = st.form_submit_button("Hitung prediksi", icon=":material/calculate:", type="primary")
 
     if kirim:
         h = model.hitung(data_baru)
@@ -404,7 +459,7 @@ def page_nb():
 # Halaman: C4.5
 # ------------------------------------------------------------------
 def page_c45():
-    st.title("🌳 C4.5 – Prediksi Keramaian Cafe")
+    header("account_tree", "Prediksi Keramaian Cafe", "Metode Pohon Keputusan C4.5")
     st.markdown("<div class='kotak'>Metode <b>C4.5</b> membentuk pohon keputusan untuk memperkirakan "
                 "apakah cafe akan <b>Ramai</b> atau <b>Sepi</b>, sebagai dasar mengatur stok bahan "
                 "dan jumlah karyawan per shift.</div>", unsafe_allow_html=True)
@@ -447,7 +502,7 @@ def page_c45():
         cols = st.columns(len(C45_ATRIBUT))
         data_baru = {a: cols[i].selectbox(a.replace("_", " "), sorted(df[a].unique()))
                      for i, a in enumerate(C45_ATRIBUT)}
-        kirim = st.form_submit_button("Prediksi", type="primary")
+        kirim = st.form_submit_button("Prediksi", icon=":material/insights:", type="primary")
     if kirim:
         hasil, jalur = model.predict_one(data_baru)
         st.markdown("Jalur pohon: " + " → ".join(jalur) + f" → **{hasil}**")
@@ -476,20 +531,8 @@ def page_c45():
 # Halaman: Panduan
 # ------------------------------------------------------------------
 def page_panduan():
-    st.title("📘 Panduan Penggunaan")
+    header("menu_book", "Panduan Penggunaan")
     st.markdown("""
-### Cara menjalankan
-1. Install Python 3.10 atau lebih baru.
-2. Buka terminal / CMD di folder aplikasi, lalu install library:
-   ```
-   pip install -r requirements.txt
-   ```
-3. Jalankan aplikasi:
-   ```
-   streamlit run app.py
-   ```
-4. Browser akan terbuka otomatis di `http://localhost:8501`.
-
 ### Alur penggunaan
 | Halaman | Fungsi |
 |---|---|
@@ -516,11 +559,11 @@ halaman **Kelola Data**.
 
 
 PAGES = {
-    "🏠 Beranda": page_beranda,
-    "🗂️ Kelola Data": page_data,
-    "🏆 SAW – Menu Unggulan": page_saw,
-    "👥 Naive Bayes – Pelanggan Loyal": page_nb,
-    "🌳 C4.5 – Prediksi Keramaian": page_c45,
-    "📘 Panduan": page_panduan,
+    "Beranda": page_beranda,
+    "Kelola Data": page_data,
+    "SAW – Menu Unggulan": page_saw,
+    "Naive Bayes – Pelanggan": page_nb,
+    "C4.5 – Keramaian": page_c45,
+    "Panduan": page_panduan,
 }
 PAGES[halaman]()
